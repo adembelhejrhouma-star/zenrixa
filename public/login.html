@@ -224,13 +224,19 @@ form.addEventListener('submit', async (e) => {
 });
 
 async function logInWithGoogle() {
-  const { error } = await supabaseClient.auth.signInWithOAuth({
-    provider: 'google',
-    options: { redirectTo: window.location.origin + '/index.html' }
-  });
-  if (error) {
+  try {
+    const { error } = await supabaseClient.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: window.location.origin + '/index.html' }
+    });
+    if (error) {
+      msg.className = 'msg error';
+      msg.textContent = error.message;
+      msg.style.display = 'block';
+    }
+  } catch (err) {
     msg.className = 'msg error';
-    msg.textContent = error.message;
+    msg.textContent = (err && err.message) || 'Google sign-in failed. Please try again.';
     msg.style.display = 'block';
   }
 }
